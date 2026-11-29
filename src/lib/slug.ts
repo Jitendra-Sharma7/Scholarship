@@ -62,10 +62,10 @@ export async function generateUniqueSlug(
 /**
  * Public path for a given entity, used to build redirects.
  *
- * Only scholarships, courses, blog posts and resources have a public detail
- * page at their own slug. A country, university or field is reached through a
- * list filtered by id (`/scholarships?country=…`), so there is no slug URL to
- * preserve and none is invented here.
+ * Scholarships, courses, universities, fields, blog posts and resources each
+ * have a public detail page at their own slug under a module-specific prefix.
+ * A country is reached through a list filtered by id (`/scholarships?country=…`),
+ * so it has no slug URL to preserve and none is invented here.
  */
 export function publicPathFor(
   model: "scholarship" | "course" | "university" | "country" | "field" | "blogPost" | "resource",
@@ -76,6 +76,10 @@ export function publicPathFor(
       return `/scholarships/${slug}`;
     case "course":
       return `/courses/${slug}`;
+    case "university":
+      return `/university/${slug}`;
+    case "field":
+      return `/field-of-study/${slug}`;
     case "blogPost":
       return `/blog/${slug}`;
     case "resource":

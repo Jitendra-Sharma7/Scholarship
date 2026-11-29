@@ -22,8 +22,8 @@ export default async function FieldsPage() {
           name: "Fields of study",
           items: fields.map((f) => ({
             name: f.name,
-            path: `/scholarships?field=${encodeURIComponent(f.id)}`,
-            description: f.description,
+            path: `/field-of-study/${f.slug}`,
+            description: f.description ?? undefined,
           })),
         })}
       />

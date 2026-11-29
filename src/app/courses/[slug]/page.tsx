@@ -71,6 +71,20 @@ export default async function CourseDetailsPage({ params }: CoursePageProps) {
   const detailPath = `/courses/${course.slug}`;
   const provider = course.universityName ?? "Independent provider";
 
+  /** The currency field holds whatever an admin entered (e.g. "£"), which is
+   * not always a valid Intl currency code, so format defensively. */
+  function formatTuition(amount: number, currency: string | null | undefined): string {
+    try {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: currency ?? "EUR",
+        maximumFractionDigits: 0,
+      }).format(amount);
+    } catch {
+      return `${amount} ${currency ?? ""}`.trim();
+    }
+  }
+
   return (
     <>
       <JsonLd
@@ -176,13 +190,7 @@ export default async function CourseDetailsPage({ params }: CoursePageProps) {
               {course.tuitionAmount ? (
                 <>
                   <dt className="font-semibold text-secondary-900">Tuition fee</dt>
-                  <dd>
-                    {new Intl.NumberFormat("en-US", {
-                      style: "currency",
-                      currency: course.currency ?? "EUR",
-                      maximumFractionDigits: 0,
-                    }).format(course.tuitionAmount)}
-                  </dd>
+                  <dd>{formatTuition(course.tuitionAmount, course.currency)}</dd>
                 </>
               ) : null}
             </dl>

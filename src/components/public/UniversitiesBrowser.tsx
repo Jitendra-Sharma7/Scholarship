@@ -363,7 +363,7 @@ export function UniversitiesBrowser({ universities, countries }: UniversitiesBro
               return (
                 <Link
                   key={u.id}
-                  href={`/universities/${u.id}`}
+                  href={`/university/${u.slug ?? u.id}`}
                   className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
                 >
                   <div>

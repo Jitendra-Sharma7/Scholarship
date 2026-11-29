@@ -62,7 +62,7 @@ export function UniversityCard({
       ? `${university.city}, ${university.country}`
       : university.country || university.city;
   const levels = studyLevelsFor(university);
-  const isActive = pathname === `/universities/${university.slug ?? university.id}`;
+  const isActive = pathname === `/university/${university.slug ?? university.id}`;
   const tags = university.popularFields.slice(0, 3);
 
   const isAuthenticated = useStore((s) => s.isAuthenticated);
@@ -239,7 +239,7 @@ export function UniversityCard({
       <footer className="border-t border-border bg-surface/50 p-4 rounded-b-xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={`/universities/${university.slug ?? university.id}`}
+            href={`/university/${university.slug ?? university.id}`}
             className="flex items-center gap-1.5 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-700"
           >
             View University

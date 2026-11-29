@@ -29,7 +29,7 @@ export function UniversityRow({ university }: UniversityRowProps) {
 
   return (
     <Link
-      href={`/universities/${university.slug ?? university.id}`}
+      href={`/university/${university.slug ?? university.id}`}
       className="flex items-center gap-4 rounded-xl border border-secondary-200 bg-white p-3 transition-all hover:bg-secondary-50 hover:shadow-card"
       prefetch={true}
     >

@@ -8,11 +8,19 @@ import { getEntity, type EntityDef } from "@/lib/admin-registry";
  * Keeping them here means the form can never disagree between the two modes.
  */
 
-/** Public path a record's slug appears under, shown beside the slug input. */
+/**
+ * Public path a record's slug appears under, shown beside the slug input.
+ *
+ * Each content type resolves under its own prefix; the prefix is a routing
+ * concern, never part of the stored slug. A content type with no public detail
+ * page (e.g. countries) is intentionally absent so no misleading prefix shows.
+ */
 const SLUG_PREFIX: Record<string, string> = {
   blog: "/blog/",
   courses: "/courses/",
   resources: "/resources/",
+  universities: "/university/",
+  fields: "/field-of-study/",
 };
 
 export function slugPrefixFor(entityKey: string): string | undefined {

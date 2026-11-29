@@ -78,16 +78,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    */
   let scholarships: { slug: string; updatedAt: Date }[] = [];
   let courses: { slug: string; updatedAt: Date }[] = [];
+  let universities: { slug: string; updatedAt: Date }[] = [];
+  let fields: { slug: string; updatedAt: Date }[] = [];
   let posts: { slug: string; updatedAt: Date }[] = [];
   let resources: { slug: string; updatedAt: Date }[] = [];
 
   try {
-    [scholarships, courses, posts, resources] = await Promise.all([
+    [scholarships, courses, universities, fields, posts, resources] = await Promise.all([
       prisma.scholarship.findMany({
         where: VISIBLE,
         select: { slug: true, updatedAt: true },
       }),
       prisma.course.findMany({
+        where: VISIBLE,
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.university.findMany({
+        where: VISIBLE,
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.field.findMany({
         where: VISIBLE,
         select: { slug: true, updatedAt: true },
       }),
@@ -137,6 +147,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: c.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    ...universities.map((u) => ({
+      url: `${BASE}/university/${u.slug}`,
+      lastModified: u.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...fields.map((f) => ({
+      url: `${BASE}/field-of-study/${f.slug}`,
+      lastModified: f.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
     ...posts.map((p) => ({
       url: `${BASE}/blog/${p.slug}`,

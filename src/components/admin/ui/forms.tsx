@@ -538,7 +538,7 @@ export function SlugInput({
   error,
   hint,
   disabled,
-  prefix = "/scholarships/",
+  prefix = "",
   label = "URL slug",
 }: {
   name: string;

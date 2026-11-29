@@ -144,6 +144,8 @@ const PUBLIC_PATH: Record<string, string> = {
 /** Slug-prefixed public detail path per entity, used for redirects/revalidation. */
 const SLUG_PATH: Record<string, string> = {
   courses: "/courses",
+  universities: "/university",
+  fields: "/field-of-study",
   blog: "/blog",
   resources: "/resources",
 };
@@ -167,9 +169,9 @@ function revalidateEntity(entity: EntityDef, slug?: string | null) {
 /** Other public listings that embed the same records. */
 const PUBLIC_PATHS_FOR_MODEL: Record<string, string[]> = {
   course: ["/course-search", "/"],
-  university: ["/scholarships", "/finder", "/", "/countries"],
+  university: ["/scholarships", "/finder", "/", "/countries", "/universities", "/university"],
   country: ["/scholarships", "/finder", "/", "/fields", "/universities"],
-  field: ["/scholarships", "/finder", "/", "/fields"],
+  field: ["/scholarships", "/finder", "/", "/fields", "/field-of-study"],
   blogPost: ["/blog", "/"],
   resource: ["/resources", "/"],
   faq: ["/faq", "/resources"],

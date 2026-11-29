@@ -73,7 +73,7 @@ export function UniversityCard({ university }: UniversityCardProps) {
   const tags = university.popularFields.slice(0, 4);
   const ranking = university.qsRanking ?? university.theRanking ?? null;
   const hue = universityHue(university.id);
-  const isActive = pathname === `/universities/${university.slug ?? university.id}`;
+  const isActive = pathname === `/university/${university.slug ?? university.id}`;
 
   const initials = university.name
     .split(/\s+/)
@@ -186,7 +186,7 @@ export function UniversityCard({ university }: UniversityCardProps) {
 
       <div className="flex-1 flex-col p-5">
         <Link
-          href={`/universities/${university.slug ?? university.id}`}
+          href={`/university/${university.slug ?? university.id}`}
           className={cn(
             "text-[#15264A] hover:text-[#1747D1] transition-colors",
             isActive ? "text-[#1747D1]" : undefined,
@@ -277,7 +277,7 @@ export function UniversityCard({ university }: UniversityCardProps) {
 
         {/* Action buttons */}
         <Link
-          href={`/universities/${university.slug ?? university.id}`}
+          href={`/university/${university.slug ?? university.id}`}
           className="flex items-center justify-center gap-1.5 rounded-[12px] border border-[#1747D1] bg-[#1747D1] px-4 py-2.5 text-[13px] font-semibold text-[#FFFFFF] shadow-sm transition-all hover:bg-[#102B63] hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1747D1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
         >
           View Details <ArrowRight className="h-3.5 w-3.5" />

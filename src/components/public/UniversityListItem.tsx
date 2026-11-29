@@ -79,7 +79,7 @@ export function UniversityListItem({ university }: UniversityListItemProps) {
 
   return (
     <Link
-      href={`/universities/${university.slug ?? university.id}`}
+      href={`/university/${university.slug ?? university.id}`}
       className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-sm transition-all hover:shadow-card-hover hover:-translate-y-1"
       prefetch={true}
     >

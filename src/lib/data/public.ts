@@ -558,6 +558,45 @@ export async function getPublicFields(): Promise<PublicField[]> {
   }));
 }
 
+/**
+ * Resolve one published field of study by its slug or id.
+ *
+ * Used by the `/field-of-study/{slug}` detail page. A record arriving by id is
+ * redirected to its canonical slug address by the page itself, mirroring the
+ * scholarship and course detail routes.
+ */
+export async function getPublicFieldBySlug(
+  identifier: string
+): Promise<PublicField | null> {
+  const row = await prisma.field.findFirst({
+    where: {
+      publishStatus: "PUBLISHED",
+      deletedAt: null,
+      OR: [{ id: identifier }, { slug: identifier }],
+    },
+    include: {
+      _count: { select: { scholarships: true } },
+      children: { where: { deletedAt: null }, select: { id: true, name: true, slug: true } },
+    },
+  });
+
+  if (!row) return null;
+
+  return {
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    category: row.category,
+    scholarshipCount: row._count.scholarships,
+    description: row.description,
+    popularDegrees: row.popularDegrees,
+    careerPaths: row.careerPaths,
+    avgSalary: row.avgSalary,
+    parentId: row.parentId,
+    children: row.children,
+  };
+}
+
 // --- Universities ---------------------------------------------------------
 
 export interface GetPublicUniversitiesOptions {

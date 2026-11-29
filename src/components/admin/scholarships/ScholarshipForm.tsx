@@ -261,6 +261,7 @@ export function ScholarshipForm({
                   defaultValue={record?.slug ?? ""}
                   error={errors.slug}
                   disabled={false}
+                  prefix="/scholarships/"
                 />
               </div>
 

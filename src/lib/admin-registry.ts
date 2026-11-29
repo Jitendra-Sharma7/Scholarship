@@ -164,7 +164,7 @@ const universities: EntityDef = {
   fields: [
     // Basic Information
     { name: "name", label: "Name", kind: "text", required: true },
-    { name: "slug", label: "URL slug", kind: "slug", required: true, full: true, hint: "Used in internal links and filters. There is no public page at this slug, so changing it breaks no inbound URL." },
+    { name: "slug", label: "URL slug", kind: "slug", required: true, full: true, hint: "This is the public URL (/university/{slug}). Changing it after publication creates a permanent redirect from the old address." },
     { name: "countryId", label: "Country", kind: "select", refOptions: "countries" },
     { name: "city", label: "City", kind: "text" },
     { name: "region", label: "Region / State", kind: "text" },
@@ -289,7 +289,7 @@ const fields: EntityDef = {
   ],
   fields: [
     { name: "name", label: "Name", kind: "text", required: true },
-    { name: "slug", label: "URL slug", kind: "slug", required: true, full: true, hint: "Used in internal links and filters. There is no public page at this slug, so changing it breaks no inbound URL." },
+    { name: "slug", label: "URL slug", kind: "slug", required: true, full: true, hint: "This is the public URL (/field-of-study/{slug}). Changing it after publication creates a permanent redirect from the old address." },
     { name: "parentId", label: "Parent field", kind: "select", refOptions: "parents", full: true, hint: "Leave blank for a top-level field." },
     { name: "category", label: "Category", kind: "text", placeholder: "e.g. STEM" },
     { name: "icon", label: "Icon name", kind: "text" },
@@ -562,6 +562,7 @@ const courses: EntityDef = {
     { name: "coverImage", label: "Cover Image", kind: "image", full: true, group: "images" },
     { name: "logo", label: "Logo", kind: "image", full: true, group: "images" },
     ...PUBLISH_FIELDS,
+    ...SEO_FIELDS,
   ],
 };
 

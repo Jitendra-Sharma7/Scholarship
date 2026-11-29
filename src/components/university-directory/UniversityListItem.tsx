@@ -71,7 +71,7 @@ export function UniversityListItem({ university }: UniversityListItemProps) {
   const tags = university.popularFields.slice(0, 4);
   const ranking = university.qsRanking ?? university.theRanking ?? null;
   const hue = universityHue(university.id);
-  const isActive = pathname === `/universities/${university.slug ?? university.id}`;
+  const isActive = pathname === `/university/${university.slug ?? university.id}`;
 
   const isAuthenticated = useStore((s) => s.isAuthenticated);
   const isSaved = useStore((s) => s.isSavedUniversity(university.id));
@@ -104,7 +104,7 @@ export function UniversityListItem({ university }: UniversityListItemProps) {
 
   return (
     <Link
-      href={`/universities/${university.slug ?? university.id}`}
+      href={`/university/${university.slug ?? university.id}`}
       className={cn(
         "flex gap-4 rounded-xl border border-[var(--gs-border)] bg-[var(--gs-surface)] p-4 shadow-sm transition-all hover:shadow-card-hover hover:-translate-y-1 font-onest",
         isActive ? "ring-2 ring-[var(--gs-brand)]" : undefined,
@@ -243,7 +243,7 @@ export function UniversityListItem({ university }: UniversityListItemProps) {
 
       <div className="shrink-0 flex flex-col gap-2">
         <Link
-          href={`/universities/${university.slug ?? university.id}`}
+          href={`/university/${university.slug ?? university.id}`}
           className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-transparent bg-[var(--gs-brand)] px-3 py-2 text-[13px] font-medium text-[var(--gs-brand-text)] shadow-sm transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gs-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--gs-bg)]"
         >
           View university

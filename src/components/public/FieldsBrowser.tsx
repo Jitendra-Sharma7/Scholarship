@@ -255,7 +255,7 @@ export function FieldsBrowser({ fields }: { fields: PublicField[] }) {
                     </div>
 
                     <Link
-                      href={`/scholarships?field=${encodeURIComponent(f.id)}`}
+                      href={`/field-of-study/${f.slug}`}
                       className="group block"
                     >
                       <h3 className="text-lg font-bold text-secondary-900 leading-snug mb-2 group-hover:text-primary-600 transition-colors">

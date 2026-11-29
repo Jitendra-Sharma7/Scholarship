@@ -110,7 +110,7 @@ export default async function UniversitiesPage({
           name: "Universities offering scholarships",
           items: universities.map((u) => ({
             name: u.name,
-            path: `/universities/${u.slug ?? u.id}`,
+            path: `/university/${u.slug ?? u.id}`,
             description: u.description,
           })),
         })}

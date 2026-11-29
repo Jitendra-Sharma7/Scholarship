@@ -466,6 +466,11 @@ model Course {
   publishStatus    PublishStatus @default(PUBLISHED)
   seoTitle         String?
   seoDescription   String?
+  seoKeywords      String[]
+  canonicalUrl     String?
+  ogImage          String?
+  noindex          Boolean       @default(false)
+  includeInSitemap Boolean       @default(true)
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
   deletedAt        DateTime?
