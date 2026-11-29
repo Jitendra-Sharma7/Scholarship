@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { getPublicFields } from "@/lib/data/public";
 import { slugify } from "@/lib/course-search";
 
 const VISIBLE = { publishStatus: "PUBLISHED" as const, deletedAt: null };
@@ -17,12 +16,11 @@ export interface CourseNavGroup {
 }
 
 export async function getCourseNavGroups(): Promise<CourseNavGroup[]> {
-  const [degreeRows, fields, countryRows] = await Promise.all([
-    prisma.scholarship.findMany({
+  const [courseRows, countryRows] = await Promise.all([
+    prisma.course.findMany({
       where: VISIBLE,
-      select: { degreeLevels: true },
+      select: { degree: true, subject: true, countryId: true },
     }),
-    getPublicFields(),
     prisma.country.findMany({
       where: VISIBLE,
       select: { id: true, name: true, code: true, slug: true, region: true },
@@ -31,22 +29,22 @@ export async function getCourseNavGroups(): Promise<CourseNavGroup[]> {
   ]);
 
   const degreeBySlug = new Map<string, { value: string; slug: string; label: string }>();
-  for (const row of degreeRows) {
-    for (const value of row.degreeLevels) {
-      const trimmed = value.trim();
-      if (!trimmed) continue;
-      const slug = slugify(trimmed);
-      if (!degreeBySlug.has(slug)) {
-        degreeBySlug.set(slug, { value: trimmed, slug, label: trimmed });
-      }
-    }
+  for (const row of courseRows) {
+    const trimmed = (row.degree ?? "").trim();
+    if (!trimmed) continue;
+    const slug = slugify(trimmed);
+    if (!degreeBySlug.has(slug)) degreeBySlug.set(slug, { value: trimmed, slug, label: trimmed });
   }
   const degrees = [...degreeBySlug.values()].sort((a, b) => a.label.localeCompare(b.label));
 
-  const subjects = fields
-    .filter((f) => f.scholarshipCount > 0)
-    .map((f) => ({ name: f.name, slug: f.slug || slugify(f.name) }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const subjectBySlug = new Map<string, { name: string; slug: string }>();
+  for (const row of courseRows) {
+    const trimmed = (row.subject ?? "").trim();
+    if (!trimmed) continue;
+    const slug = slugify(trimmed);
+    if (!subjectBySlug.has(slug)) subjectBySlug.set(slug, { name: trimmed, slug });
+  }
+  const subjects = [...subjectBySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
 
   const regionBySlug = new Map<string, { name: string; slug: string }>();
   for (const c of countryRows) {

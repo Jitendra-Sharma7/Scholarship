@@ -74,6 +74,14 @@ export const ADMIN_NAV: NavSection[] = [
     title: "Content",
     items: [
       {
+        href: "/admin/courses",
+        label: "Courses",
+        icon: GraduationCap,
+        minRole: "EDITOR",
+        matchPrefix: true,
+        description: "Manage course listings",
+      },
+      {
         href: "/admin/scholarships",
         label: "Scholarships",
         icon: GraduationCap,

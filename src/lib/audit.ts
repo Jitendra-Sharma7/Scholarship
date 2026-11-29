@@ -21,6 +21,7 @@ export type ActivityEntity =
   | "User"
   | "Submission"
   | "Media"
+  | "Course"
   | "Setting"
   | "Redirect"
   | "Auth"

@@ -82,7 +82,8 @@ export type EntityModel =
   | "resource"
   | "faq"
   | "media"
-  | "user";
+  | "user"
+  | "course";
 
 export interface EntityDef {
   key: string;
@@ -518,6 +519,52 @@ const users: EntityDef = {
   ],
 };
 
+// --- Courses -----------------------------------------------------------------
+
+const courses: EntityDef = {
+  key: "courses",
+  label: "Courses",
+  singular: "Course",
+  model: "course",
+  icon: "GraduationCap",
+  description: "Courses shown on the public course search.",
+  searchPlaceholder: "Search courses by title",
+  defaultSort: { key: "createdAt", dir: "desc" },
+  hasTrash: true,
+  hasPublish: true,
+  hasFeatured: true,
+  hasSlug: true,
+  columns: [
+    { key: "title", header: "Course", kind: "title", sortable: true },
+    { key: "degree", header: "Degree", kind: "text", hideBelow: "sm" },
+    { key: "subject", header: "Subject", kind: "text", hideBelow: "md" },
+    { key: "publishStatus", header: "State", kind: "publish", tone: PUBLISH_TONE },
+    { key: "createdAt", header: "Created", kind: "date", sortable: true, hideBelow: "lg" },
+    { key: "actions", header: "", kind: "text", widthClass: "w-10" },
+  ],
+  filters: [
+    { name: "status", label: "Publish status", ref: "publishStatus" },
+  ],
+  fields: [
+    { name: "title", label: "Course Title", kind: "text", required: true },
+    { name: "slug", label: "URL slug", kind: "slug", required: true, full: true },
+    { name: "description", label: "Description", kind: "textarea", rows: 6, full: true, group: "content" },
+    { name: "degree", label: "Degree Level", kind: "text", required: true },
+    { name: "subject", label: "Subject", kind: "text", required: true },
+    { name: "studyMode", label: "Study Mode", kind: "text" },
+    { name: "duration", label: "Duration", kind: "text" },
+    { name: "tuitionAmount", label: "Tuition Fee", kind: "number", min: 0 },
+    { name: "currency", label: "Currency", kind: "text" },
+    { name: "courseType", label: "Course Type", kind: "text" },
+    { name: "intake", label: "Intake", kind: "text" },
+    { name: "language", label: "Language", kind: "text" },
+    { name: "url", label: "Course URL", kind: "url", full: true },
+    { name: "coverImage", label: "Cover Image", kind: "image", full: true, group: "images" },
+    { name: "logo", label: "Logo", kind: "image", full: true, group: "images" },
+    ...PUBLISH_FIELDS,
+  ],
+};
+
 export const ENTITIES: Record<string, EntityDef> = {
   universities,
   countries,
@@ -527,6 +574,7 @@ export const ENTITIES: Record<string, EntityDef> = {
   faqs,
   media,
   users,
+  courses,
 };
 
 /** Entity keys handled by the generic CRUD routes, in nav order. */

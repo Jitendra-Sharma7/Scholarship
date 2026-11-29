@@ -27,7 +27,7 @@ export function slugify(input: string): string {
  * `excludeId` lets an edit keep its own slug while checking for collisions.
  */
 export async function generateUniqueSlug(
-  model: "scholarship" | "university" | "country" | "field" | "blogPost" | "resource" | "guide",
+  model: "scholarship" | "university" | "country" | "field" | "blogPost" | "resource" | "guide" | "course",
   desired: string,
   excludeId?: string
 ): Promise<string> {
@@ -48,7 +48,9 @@ export async function generateUniqueSlug(
                 ? await prisma.blogPost.findUnique({ where: { slug: candidate }, select: { id: true } })
                 : model === "resource"
                   ? await prisma.resource.findUnique({ where: { slug: candidate }, select: { id: true } })
-                  : await prisma.guide.findUnique({ where: { slug: candidate }, select: { id: true } });
+                  : model === "course"
+                    ? await prisma.course.findUnique({ where: { slug: candidate }, select: { id: true } })
+                    : await prisma.guide.findUnique({ where: { slug: candidate }, select: { id: true } });
 
     if (!found || found.id === excludeId) return candidate;
   }

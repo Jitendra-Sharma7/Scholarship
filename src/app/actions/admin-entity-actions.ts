@@ -47,6 +47,8 @@ function delegate(model: EntityModel) {
       return prisma.media;
     case "user":
       return prisma.user;
+    case "course":
+      return prisma.course;
   }
 }
 
@@ -142,6 +144,7 @@ function revalidateEntity(entity: EntityDef, slug?: string | null) {
 }
 
 const PUBLIC_PATH: Record<string, string> = {
+  courses: "/course-search",
   universities: "/universities",
   countries: "/countries",
   fields: "/fields",
@@ -154,6 +157,7 @@ const PUBLIC_PATH: Record<string, string> = {
 
 /** Other public listings that embed the same records. */
 const PUBLIC_PATHS_FOR_MODEL: Record<string, string[]> = {
+  course: ["/course-search", "/"],
   university: ["/scholarships", "/finder", "/", "/countries"],
   country: ["/scholarships", "/finder", "/", "/fields", "/universities"],
   field: ["/scholarships", "/finder", "/", "/fields"],
@@ -627,6 +631,8 @@ function entitySlugModel(model: EntityModel) {
       return "resource" as const;
     case "faq":
       return "resource" as const;
+    case "course":
+      return "resource" as const;
     default:
       return "resource" as const;
   }
@@ -650,5 +656,7 @@ function auditEntity(model: EntityModel) {
       return "Media" as const;
     case "user":
       return "User" as const;
+    case "course":
+      return "Course" as const;
   }
 }

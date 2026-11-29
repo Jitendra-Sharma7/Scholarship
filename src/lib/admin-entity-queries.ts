@@ -35,6 +35,7 @@ const DELEGATE = {
   faq: () => prisma.fAQ,
   media: () => prisma.media,
   user: () => prisma.user,
+  course: () => prisma.course,
 } as const;
 
 export type Row = Record<string, unknown> & { id: string };
@@ -43,7 +44,7 @@ export type Row = Record<string, unknown> & { id: string };
  * Prisma selects per model, including the relation labels the table needs so no
  * N+1 query is issued while rendering.
  */
-function selectFor(model: EntityModel): Prisma.UniversitySelect | Prisma.CountrySelect | Prisma.FieldSelect | Prisma.BlogPostSelect | Prisma.ResourceSelect | Prisma.FAQSelect | Prisma.MediaSelect | Prisma.UserSelect {
+function selectFor(model: EntityModel): Prisma.UniversitySelect | Prisma.CountrySelect | Prisma.FieldSelect | Prisma.BlogPostSelect | Prisma.ResourceSelect | Prisma.FAQSelect | Prisma.MediaSelect | Prisma.UserSelect | Prisma.CourseSelect {
   switch (model) {
     case "university":
       return {
@@ -93,6 +94,11 @@ function selectFor(model: EntityModel): Prisma.UniversitySelect | Prisma.Country
         id: true, name: true, email: true, role: true, suspended: true,
         suspendedReason: true, lastLoginAt: true, createdAt: true, updatedAt: true,
       } as Prisma.UserSelect;
+    case "course":
+      return {
+        id: true, title: true, slug: true, degree: true, subject: true,
+        publishStatus: true, createdAt: true, updatedAt: true, deletedAt: true,
+      } as Prisma.CourseSelect;
   }
 }
 
@@ -299,6 +305,18 @@ function toRow(entity: EntityDef, raw: Record<string, unknown>): Row {
         createdAt: day(raw.createdAt),
         updatedAt: day(raw.updatedAt),
         deletedAt: false,
+      };
+    case "course":
+      return {
+        id: raw.id as string,
+        title: raw.title,
+        slug: raw.slug,
+        degree: raw.degree,
+        subject: raw.subject,
+        publishStatus: raw.publishStatus,
+        createdAt: day(raw.createdAt),
+        updatedAt: day(raw.updatedAt),
+        deletedAt: trashed,
       };
   }
 }
