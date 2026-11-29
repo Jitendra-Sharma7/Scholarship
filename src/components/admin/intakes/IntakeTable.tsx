@@ -8,7 +8,7 @@ import { toast } from "react-hot-toast";
 
 import { DataTable, Pagination, TableToolbar, type Column } from "@/components/admin/ui/DataTable";
 import { Badge, EmptyState } from "@/components/admin/ui/primitives";
-import { deleteIntake } from "@/app/actions/intake-actions";
+import { deleteIntake, toggleIntake } from "@/app/actions/intake-actions";
 import type { IntakeData } from "@/lib/data/intakes";
 import { formatDate } from "@/lib/utils";
 
@@ -215,6 +215,7 @@ function RowMenu({
   onDone: () => void;
 }) {
   const [pending, startTransition] = useTransition();
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   function exec(fn: () => Promise<{ error?: string } | undefined>, message: string) {
     onBusy();
@@ -261,13 +262,7 @@ function RowMenu({
           className={`${itemClass} ${intake.isActive ? "text-slate-700" : "text-emerald-700"}`}
           onClick={() =>
             exec(
-              async () => {
-                const res = await fetch(`/admin/api/intakes/${intake.id}/toggle`, {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                });
-                return res.json();
-              },
+              () => toggleIntake(intake.id),
               intake.isActive ? "Deactivated" : "Activated"
             )
           }
@@ -276,16 +271,45 @@ function RowMenu({
         </button>
 
         {canDelete ? (
-          <button
-            type="button"
-            role="menuitem"
-            disabled={pending}
-            className={`${itemClass} text-red-600 hover:bg-red-50`}
-            onClick={() => exec(() => deleteIntake(intake.id), "Deleted")}
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Delete
-          </button>
+          confirmDelete ? (
+            <div className="border-t border-slate-100 p-2">
+              <p className="mb-2 text-[11px] leading-snug text-slate-600">
+                Delete &ldquo;{intake.name}&rdquo;? It is hidden from filters and can be restored from the database.
+              </p>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  disabled={pending}
+                  onClick={() => setConfirmDelete(false)}
+                  className="flex-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={pending}
+                  onClick={() => {
+                    setConfirmDelete(false);
+                    exec(() => deleteIntake(intake.id), "Deleted");
+                  }}
+                  className="flex-1 rounded-lg bg-red-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              role="menuitem"
+              disabled={pending}
+              className={`${itemClass} text-red-600 hover:bg-red-50`}
+              onClick={() => setConfirmDelete(true)}
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Delete
+            </button>
+          )
         ) : null}
       </div>
     </>

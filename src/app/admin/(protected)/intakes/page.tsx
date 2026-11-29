@@ -3,8 +3,9 @@ import { Plus } from "lucide-react";
 
 import { PageHeader } from "@/components/admin/ui/primitives";
 import { atLeast, getCurrentUser, isStaff, requireStaff } from "@/lib/auth";
-import { getIntakes, seedDefaultIntakes } from "@/lib/data/intakes";
+import { getIntakes } from "@/lib/data/intakes";
 import { IntakeTable } from "@/components/admin/intakes/IntakeTable";
+import { SeedIntakesButton } from "@/components/admin/intakes/SeedIntakesButton";
 
 export const metadata = { title: "Intakes" };
 
@@ -32,14 +33,7 @@ export default async function AdminIntakesPage() {
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Add intake
               </Link>
-              <form action={async () => { await seedDefaultIntakes(); }} className="inline">
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
-                >
-                  Seed Defaults
-                </button>
-              </form>
+              <SeedIntakesButton />
             </>
           ) : null
         }
