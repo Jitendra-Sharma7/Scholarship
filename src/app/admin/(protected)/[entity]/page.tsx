@@ -118,6 +118,7 @@ function buildFilters(
  * slug URL, so linking to `/countries/<slug>` would offer a 404.
  */
 const PUBLIC_PREFIX: Record<string, string> = {
+  courses: "/courses",
   blog: "/blog",
   resources: "/resources",
 };

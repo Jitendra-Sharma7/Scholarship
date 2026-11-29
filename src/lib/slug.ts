@@ -27,7 +27,7 @@ export function slugify(input: string): string {
  * `excludeId` lets an edit keep its own slug while checking for collisions.
  */
 export async function generateUniqueSlug(
-  model: "scholarship" | "university" | "country" | "field" | "blogPost" | "resource" | "guide" | "course",
+  model: "scholarship" | "course" | "university" | "country" | "field" | "blogPost" | "resource" | "guide",
   desired: string,
   excludeId?: string
 ): Promise<string> {
@@ -62,18 +62,20 @@ export async function generateUniqueSlug(
 /**
  * Public path for a given entity, used to build redirects.
  *
- * Only scholarships, blog posts and resources have a public detail page. A
- * country, university or field is reached through a list filtered by id
- * (`/scholarships?country=…`), so there is no slug URL to preserve and none is
- * invented here.
+ * Only scholarships, courses, blog posts and resources have a public detail
+ * page at their own slug. A country, university or field is reached through a
+ * list filtered by id (`/scholarships?country=…`), so there is no slug URL to
+ * preserve and none is invented here.
  */
 export function publicPathFor(
-  model: "scholarship" | "university" | "country" | "field" | "blogPost" | "resource",
+  model: "scholarship" | "course" | "university" | "country" | "field" | "blogPost" | "resource",
   slug: string
 ): string | null {
   switch (model) {
     case "scholarship":
       return `/scholarships/${slug}`;
+    case "course":
+      return `/courses/${slug}`;
     case "blogPost":
       return `/blog/${slug}`;
     case "resource":
@@ -85,7 +87,7 @@ export function publicPathFor(
 
 /** True when the entity is addressable by slug on the public site. */
 export function hasPublicSlugPage(
-  model: "scholarship" | "university" | "country" | "field" | "blogPost" | "resource"
+  model: "scholarship" | "course" | "university" | "country" | "field" | "blogPost" | "resource"
 ): boolean {
   return publicPathFor(model, "x") !== null;
 }
@@ -97,7 +99,7 @@ export function hasPublicSlugPage(
  * been reused and re-changed keeps its history.
  */
 export async function changeSlugWithRedirect(
-  model: "scholarship" | "university" | "country" | "field" | "blogPost" | "resource",
+  model: "scholarship" | "course" | "university" | "country" | "field" | "blogPost" | "resource",
   oldSlug: string,
   newSlug: string
 ): Promise<void> {

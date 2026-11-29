@@ -122,7 +122,7 @@ export default async function CourseSearchPage({
           name: "Courses",
           items: initialResult.data.map((c) => ({
             name: c.title,
-            path: c.url ?? `/course-search`,
+            path: `/courses/${c.slug}`,
             description: c.shortDescription ?? c.description,
           })),
         })}

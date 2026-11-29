@@ -101,8 +101,13 @@ function routePaths(dir = APP_DIR, acc = []) {
  * false 404s.
  */
 async function dynamicValues() {
-  const [scholarships, posts, resources] = await Promise.all([
+  const [scholarships, courses, posts, resources] = await Promise.all([
     prisma.scholarship.findMany({
+      where: { publishStatus: "PUBLISHED", deletedAt: null },
+      select: { slug: true },
+      take: 5,
+    }),
+    prisma.course.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
       select: { slug: true },
       take: 5,
@@ -121,6 +126,7 @@ async function dynamicValues() {
 
   return {
     "/blog/[slug]": posts.map((r) => r.slug),
+    "/courses/[slug]": courses.map((r) => r.slug),
     "/resources/[slug]": resources.map((r) => r.slug),
     "/scholarships/[id]": scholarships.map((r) => r.slug),
   };
@@ -486,8 +492,12 @@ async function checkSitemap() {
   }
 
   // Every published record has to be advertised, or it is unreachable by search.
-  const [scholarships, posts, resources, guides] = await Promise.all([
+  const [scholarships, courses, posts, resources, guides] = await Promise.all([
     prisma.scholarship.findMany({
+      where: { publishStatus: "PUBLISHED", deletedAt: null },
+      select: { slug: true },
+    }),
+    prisma.course.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
       select: { slug: true },
     }),
@@ -512,6 +522,7 @@ async function checkSitemap() {
   const paths = new Set(locs.map((loc) => new URL(loc).pathname.replace(/\/$/, "")));
   const missing = [
     ...scholarships.map((s) => `/scholarships/${s.slug}`),
+    ...courses.map((c) => `/courses/${c.slug}`),
     ...posts.map((p) => `/blog/${p.slug}`),
     ...resources.map((r) => `/resources/${r.slug}`),
     ...guides.map((g) => `/resources/${g.slug}`),

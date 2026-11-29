@@ -397,3 +397,19 @@ export async function getPublicCourses(
     hasMore: page < totalPages,
   };
 }
+
+/**
+ * Resolve one published course by its slug or id. Used by the course detail
+ * page so both `/courses/{slug}` and an id-based bookmark reach the record;
+ * anything arriving by id is redirected to the canonical slug address by the
+ * page itself.
+ */
+export async function getPublicCourseBySlug(
+  identifier: string
+): Promise<PublicCourse | null> {
+  const row = await prisma.course.findFirst({
+    where: { ...VISIBLE, OR: [{ id: identifier }, { slug: identifier }] },
+    include: courseInclude,
+  });
+  return row ? toPublicCourse(row) : null;
+}

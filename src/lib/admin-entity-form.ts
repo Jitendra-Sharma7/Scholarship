@@ -11,6 +11,7 @@ import { getEntity, type EntityDef } from "@/lib/admin-registry";
 /** Public path a record's slug appears under, shown beside the slug input. */
 const SLUG_PREFIX: Record<string, string> = {
   blog: "/blog/",
+  courses: "/courses/",
   resources: "/resources/",
 };
 

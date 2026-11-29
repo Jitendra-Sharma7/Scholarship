@@ -128,6 +128,26 @@ function toData(entity: EntityDef, data: Record<string, unknown>) {
   return out;
 }
 
+/** Public path whose cached renders contain records of this entity. */
+const PUBLIC_PATH: Record<string, string> = {
+  courses: "/course-search",
+  universities: "/universities",
+  countries: "/countries",
+  fields: "/fields",
+  blog: "/blog",
+  resources: "/resources",
+  faqs: "/faq",
+  media: "/",
+  users: "/",
+};
+
+/** Slug-prefixed public detail path per entity, used for redirects/revalidation. */
+const SLUG_PATH: Record<string, string> = {
+  courses: "/courses",
+  blog: "/blog",
+  resources: "/resources",
+};
+
 /** Paths to refresh after a mutation: the admin list and the public section. */
 function revalidateEntity(entity: EntityDef, slug?: string | null) {
   revalidatePath(`/admin/${entity.key}`);
@@ -140,20 +160,9 @@ function revalidateEntity(entity: EntityDef, slug?: string | null) {
       if (model === entity.model) for (const p of paths) revalidatePath(p);
     }
   }
-  if (slug) revalidatePath(`${publicPath ?? "/scholarships"}/${slug}`);
+  const slugPath = SLUG_PATH[entity.key];
+  if (slug && slugPath) revalidatePath(`${slugPath}/${slug}`);
 }
-
-const PUBLIC_PATH: Record<string, string> = {
-  courses: "/course-search",
-  universities: "/universities",
-  countries: "/countries",
-  fields: "/fields",
-  blog: "/blog",
-  resources: "/resources",
-  faqs: "/faq",
-  media: "/",
-  users: "/",
-};
 
 /** Other public listings that embed the same records. */
 const PUBLIC_PATHS_FOR_MODEL: Record<string, string[]> = {
@@ -321,6 +330,8 @@ export async function updateEntityRecord(
   const newSlug = typeof data.slug === "string" ? data.slug : null;
   if (entity.hasSlug && oldSlug && newSlug && oldSlug !== newSlug) {
     await changeSlugWithRedirect(entitySlugModel(entity.model), oldSlug, newSlug);
+    const slugPath = SLUG_PATH[entity.key];
+    if (slugPath) revalidatePath(`${slugPath}/${oldSlug}`);
   }
 
   await recordActivity({
@@ -632,7 +643,7 @@ function entitySlugModel(model: EntityModel) {
     case "faq":
       return "resource" as const;
     case "course":
-      return "resource" as const;
+      return "course" as const;
     default:
       return "resource" as const;
   }

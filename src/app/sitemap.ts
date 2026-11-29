@@ -41,6 +41,7 @@ interface Entry {
 const STATIC_ROUTES: Entry[] = [
   { path: "/", priority: 1, changeFrequency: "daily" },
   { path: "/scholarships", priority: 0.9, changeFrequency: "daily" },
+  { path: "/course-search", priority: 0.7, changeFrequency: "daily" },
   { path: "/deadlines", priority: 0.9, changeFrequency: "daily" },
   { path: "/fully-funded", priority: 0.8, changeFrequency: "daily" },
   { path: "/finder", priority: 0.8, changeFrequency: "monthly" },
@@ -76,12 +77,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * build that someone notices, so this must never pass unremarked.
    */
   let scholarships: { slug: string; updatedAt: Date }[] = [];
+  let courses: { slug: string; updatedAt: Date }[] = [];
   let posts: { slug: string; updatedAt: Date }[] = [];
   let resources: { slug: string; updatedAt: Date }[] = [];
 
   try {
-    [scholarships, posts, resources] = await Promise.all([
+    [scholarships, courses, posts, resources] = await Promise.all([
       prisma.scholarship.findMany({
+        where: VISIBLE,
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.course.findMany({
         where: VISIBLE,
         select: { slug: true, updatedAt: true },
       }),
@@ -125,6 +131,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: s.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...courses.map((c) => ({
+      url: `${BASE}/courses/${c.slug}`,
+      lastModified: c.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
     ...posts.map((p) => ({
       url: `${BASE}/blog/${p.slug}`,
