@@ -76,8 +76,12 @@ function buildCsp(nonce: string): string {
       "https://accounts.google.com",
       "https://oauth2.googleapis.com",
       "https://appleid.apple.com",
+      "https://pagead2.googlesyndication.com",
     ].join(" "),
-    "frame-src": ["https://pagead2.googlesyndication.com"].join(" "),
+    "frame-src": [
+      "https://pagead2.googlesyndication.com",
+      "https://googleads.g.doubleclick.net",
+    ].join(" "),
     "object-src": "'none'",
     "base-uri": "'self'",
     "form-action": "'self'",
@@ -149,3 +153,5 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|ico|webp)$).*)",
   ],
 };
+
+export const middleware = proxy;
