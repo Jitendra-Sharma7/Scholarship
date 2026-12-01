@@ -98,9 +98,9 @@ const categories = [
 
 export function ScholarshipCategories() {
   return (
-    <section className="bg-white py-16 sm:py-24" aria-labelledby="categories-heading">
+    <section className="section-padding bg-white" aria-labelledby="categories-heading">
       <Container>
-        <div className="mb-8 sm:mb-12 flex flex-col justify-between sm:flex-row sm:items-end gap-4">
+        <div className="mb-8 flex flex-col justify-between sm:flex-row sm:items-end gap-4">
           <div>
             <div className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-primary-600">
               Scholarship Categories

@@ -123,14 +123,14 @@ export default async function HomePage() {
         })}
       />
 
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary-50/50 via-white to-white py-16 sm:py-24 lg:py-32">
+      <section className="section-padding relative overflow-hidden bg-gradient-to-b from-primary-50/50 via-white to-white">
         <div className="absolute top-0 left-1/2 -z-10 -translate-x-1/2 transform blur-3xl opacity-30 pointer-events-none">
           <div className="h-[400px] w-[900px] bg-gradient-to-r from-primary-400 to-primary-600 rounded-full" />
         </div>
 
         <Container>
           <div className="mx-auto max-w-7xl">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
               <div className="text-center lg:text-left">
                 <span className="inline-flex items-center gap-2 rounded-full bg-primary-50 border border-primary-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary-700 mb-6">
                   <span className="relative flex h-2 w-2">
@@ -220,7 +220,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="section-padding bg-white">
         <Container>
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-2 gap-6 text-center md:grid-cols-4">

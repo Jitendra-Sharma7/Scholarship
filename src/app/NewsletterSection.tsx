@@ -53,10 +53,10 @@ export function NewsletterSection() {
   };
 
   return (
-    <section className="bg-primary-50 py-16 sm:py-24" aria-labelledby="newsletter-heading">
+    <section className="section-padding bg-primary-50" aria-labelledby="newsletter-heading">
       <Container>
         <div className="mx-auto max-w-4xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary-700 mb-6">
                 <Sparkles className="h-3.5 w-3.5" />

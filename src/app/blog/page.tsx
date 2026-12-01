@@ -101,7 +101,7 @@ export default async function BlogIndexPage() {
         })}
       />
       <Container>
-        <header className="mb-10 max-w-3xl">
+        <header className="mb-8 max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
             Resource Centre
           </div>

@@ -16,7 +16,7 @@ export default async function FieldsPage() {
   const fields = await getPublicFields();
 
   return (
-    <div className="bg-secondary-50/50 min-h-screen py-10">
+    <div className="bg-secondary-50/50 min-h-screen py-8">
       <JsonLd
         data={itemListSchema({
           name: "Fields of study",
@@ -28,7 +28,7 @@ export default async function FieldsPage() {
         })}
       />
       <Container>
-        <div className="mb-10">
+        <div className="mb-8">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700 border border-primary-100 mb-4">
             <span>Academic Disciplines</span>
           </div>

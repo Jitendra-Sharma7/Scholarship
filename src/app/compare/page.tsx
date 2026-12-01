@@ -34,7 +34,7 @@ export default function ComparePage() {
 
   if (compareIds.length === 0) {
     return (
-      <div className="bg-gray-50/50 min-h-screen py-16">
+      <div className="bg-gray-50/50 min-h-screen py-8">
         <Container>
           <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
             <Layers className="h-12 w-12 text-gray-400 mx-auto mb-3" />

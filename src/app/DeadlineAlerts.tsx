@@ -43,9 +43,9 @@ export function DeadlineAlerts({ closingSoon, upcoming, recentlyUpdated }: Deadl
   const activeScholarships = scholarshipsMap[activeTab as keyof typeof scholarshipsMap] || [];
 
   return (
-    <section className="bg-secondary-900 py-16 sm:py-24 text-white" aria-labelledby="deadline-heading">
+    <section className="section-padding bg-secondary-900 text-white" aria-labelledby="deadline-heading">
       <Container>
-        <div className="mx-auto max-w-2xl text-center mb-10">
+        <div className="mx-auto max-w-2xl text-center mb-8">
           <div className="inline-flex items-center gap-2 rounded-full bg-primary-900/80 px-3 py-1 text-xs font-semibold text-primary-200 mb-4">
             <Bell className="h-3.5 w-3.5" />
             Deadline Alerts
@@ -145,7 +145,7 @@ export function DeadlineAlerts({ closingSoon, upcoming, recentlyUpdated }: Deadl
           <DeadlineAlertsSignup />
         </div>
 
-        <div className="mt-10 rounded-2xl border border-secondary-700 bg-secondary-800/50 p-6 sm:p-8">
+        <div className="mt-8 rounded-2xl border border-secondary-700 bg-secondary-800/50 p-6 sm:p-8">
           <h3 className="font-bold text-white mb-4 flex items-center gap-2">
             <Bell className="h-5 w-5 text-primary-400" />
             Get Personalized Deadline Reminders

@@ -42,9 +42,9 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="border-t border-secondary-200 bg-secondary-50 py-16 sm:py-24" aria-labelledby="how-it-works-heading">
+    <section className="section-padding border-t border-secondary-200 bg-secondary-50" aria-labelledby="how-it-works-heading">
       <Container>
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+        <div className="mx-auto mb-8 max-w-2xl text-center">
           <div className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-primary-600 mb-4">
             How It Works
           </div>
@@ -82,7 +82,7 @@ export function HowItWorks() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <p className="text-sm text-secondary-500 mb-4">Ready to start your scholarship journey?</p>
 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/finder" className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-base font-semibold text-white transition-all hover:bg-primary-700">

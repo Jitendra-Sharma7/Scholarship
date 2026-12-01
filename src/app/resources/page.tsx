@@ -34,7 +34,7 @@ export default async function ResourcesPage() {
         })}
       />
       <Container>
-        <div className="mb-10">
+        <div className="mb-8">
           <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
             <BookOpen className="h-3.5 w-3.5" />
             <span>Student Knowledge Hub</span>

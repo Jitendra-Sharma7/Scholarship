@@ -38,7 +38,7 @@ export default async function FAQPage() {
       <JsonLd data={faqPageSchema({ faqs, path: "/faq" })} />
       <Container size="md">
         {/* Header */}
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-950">
             Frequently Asked Questions
           </h1>

@@ -22,9 +22,9 @@ const fullyFundedBenefits = [
 
 export function FullyFundedScholarships({ initialScholarships }: FullyFundedScholarshipsProps) {
   return (
-    <section className="bg-secondary-50/50 py-16 sm:py-24" aria-labelledby="fully-funded-heading">
+    <section className="section-padding bg-secondary-50/50" aria-labelledby="fully-funded-heading">
       <Container>
-        <div className="mb-8 sm:mb-12 flex flex-col justify-between sm:flex-row sm:items-end gap-4">
+        <div className="mb-8 flex flex-col justify-between sm:flex-row sm:items-end gap-4">
           <div>
             <div className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-success-600">
               <Award className="h-3.5 w-3.5" />
@@ -43,7 +43,7 @@ export function FullyFundedScholarships({ initialScholarships }: FullyFundedScho
           </Link>
         </div>
 
-        <div className="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fullyFundedBenefits.map((benefit, index) => (
             <div key={index} className="group rounded-2xl border border-secondary-200 bg-white p-6 shadow-card transition-all hover:border-primary-300 hover:shadow-card-hover">
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-success-100 text-success-600 group-hover:bg-success-600 group-hover:text-white transition-colors">

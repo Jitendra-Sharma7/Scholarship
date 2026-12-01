@@ -31,10 +31,10 @@ export default function FullyFundedClient({
   const visible = scholarships.slice(start, start + SCHOLARSHIP_PAGE_SIZE);
 
   return (
-    <div className="bg-gray-50/50 min-h-screen py-10">
+    <div className="bg-gray-50/50 min-h-screen py-8">
       <Container>
         {/* Hero Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 p-8 sm:p-12 text-white mb-10 shadow-lg">
+        <div className="rounded-3xl bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 p-8 sm:p-12 text-white mb-8 shadow-lg">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300 mb-4">
               100% Coverage (Tuition + Stipend + Travel + Housing)

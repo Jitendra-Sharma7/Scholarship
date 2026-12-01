@@ -9,7 +9,7 @@ export default function AboutPage() {
   return (
     <div className="bg-gray-50/50 min-h-screen py-12">
       <Container size="md">
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-950">About Global Scholarship Hub</h1>
           <p className="mt-3 text-base text-gray-600 max-w-2xl mx-auto">
             A global scholarship discovery platform helping students worldwide access verified funding opportunities for higher education.

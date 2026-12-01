@@ -48,7 +48,7 @@ const trustBadges = [
 
 export function VerificationTransparency() {
   return (
-    <section className="border-t border-secondary-200 bg-white py-16 sm:py-24" aria-labelledby="verification-heading">
+    <section className="section-padding border-t border-secondary-200 bg-white" aria-labelledby="verification-heading">
       <Container>
         <div className="rounded-3xl border border-primary-100 bg-primary-50/70 p-8 sm:p-12">
           <div className="max-w-4xl">
@@ -94,7 +94,7 @@ export function VerificationTransparency() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-8">
           <h3 className="text-lg font-bold text-secondary-900 text-center mb-6">What You Can Verify on Every Listing</h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto">
             <div className="rounded-2xl border border-secondary-200 bg-white p-5">

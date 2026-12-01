@@ -8,6 +8,7 @@ import { resolveRedirect } from "@/lib/slug";
 import { pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo-jsonld";
+import { Container } from "@/components/layout/Layout";
 
 interface CoursePageProps {
   params: Promise<{ slug: string }>;
@@ -96,8 +97,8 @@ export default async function CourseDetailsPage({ params }: CoursePageProps) {
           ],
         })}
       />
-      <section className="py-10 sm:py-16">
-        <div className="mx-auto max-w-5xl">
+      <section className="py-8">
+        <Container size="md">
           <nav className="flex items-center gap-1 text-xs text-secondary-500 mb-3" aria-label="Breadcrumb">
             <Link
               href="/"
@@ -210,7 +211,7 @@ export default async function CourseDetailsPage({ params }: CoursePageProps) {
               <p className="mt-1 text-xs text-secondary-500">Opens the official programme page in a new tab.</p>
             </div>
           ) : null}
-        </div>
+        </Container>
       </section>
     </>
   );

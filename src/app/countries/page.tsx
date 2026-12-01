@@ -26,7 +26,7 @@ export default async function CountriesPage() {
   const countries = (await getPublicCountries()).map(toCountryCard);
 
   return (
-    <div className="bg-secondary-50/50 min-h-screen py-10">
+    <div className="bg-secondary-50/50 min-h-screen py-8">
       <JsonLd
         data={itemListSchema({
           name: "Study destination countries",

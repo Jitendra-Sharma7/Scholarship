@@ -51,7 +51,7 @@ export default function CookiePolicyPage() {
     <div className="bg-gray-50/50 min-h-screen py-12">
       <Container size="md">
         {/* Header */}
-        <div className="mb-10 text-center">
+        <div className="mb-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-950">Cookie Policy</h1>
           <p className="mt-3 text-sm text-gray-500">Last updated: {lastUpdated}</p>
         </div>

@@ -83,7 +83,7 @@ export default async function FieldOfStudyPage({ params }: FieldPageProps) {
         })}
       />
 
-      <section className="py-10 sm:py-16">
+      <section className="py-8">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-1 text-xs text-secondary-500 mb-3" aria-label="Breadcrumb">
             <Link href="/" className="text-secondary-500 hover:text-secondary-900 transition-colors">
