@@ -31,10 +31,10 @@ interface SectionProps {
 
 export function Section({ children, className, padding = "lg", background = "white" }: SectionProps) {
   const paddings = {
-    sm: "py-8",
-    md: "py-12",
-    lg: "py-16",
-    xl: "py-20",
+    sm: "py-6",
+    md: "py-10",
+    lg: "py-14",
+    xl: "py-16",
   };
   const backgrounds = {
     white: "bg-white",
